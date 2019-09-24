@@ -9,10 +9,10 @@
 openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新的安装包名称 ‘greenbone-vulnerability-manager’ 和‘gvm-libs’ 会代替之前的‘openvas’和‘libraries’，
 
 # 安装 OpenVAS 9的步骤
-1.  环境准备
+## 环境准备
   CentOS 7， 2 CPUs， 3GB内存，30GB硬盘
-2.  配置CentOS
-### disable 安全模式
+## 配置CentOS
+### 修改安全模式
   #vim /etc/selinux/config，
   修改 SELINUX=disabled
 ### 配置防火墙
@@ -21,12 +21,12 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   firewall-cmd --reload
 ### 系统更新和重启
   yum -y update && reboot
-3. 安装下载必要软件
+## 安装下载必要软件
   #wget获取网络资源，net-tools为了使用netstat命令
   yum -y install wget net-tools
   #安装源站
   wget -q -O - https://updates.atomicorp.com/installers/atomic | sh
-4. 安装GVM
+## 安装GVM
 
 
 参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/
