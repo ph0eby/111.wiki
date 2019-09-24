@@ -26,7 +26,17 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   yum -y install wget net-tools  
   #安装源站  
   wget -q -O - https://updates.atomicorp.com/installers/atomic | sh  
-## 安装GVM
-
+## 安装和配置GVM
+  1.安装greenbone-vulnerability-manager和其依赖项  
+  yum -y install greenbone-vulnerability-manager  
+  
+  2.修改redis的配置文件  
+  vim /etc/redis.conf  
+  将如下信息的注释符#号去掉：  
+  # unixsocket /tmp/redis.sock  
+  # unixsocketperm 700  
+  或者可以使用如下命令进行配置：  
+  sed -i '/^#.*unixsocket/s/^# //' /etc/redis.conf  
+   
 
 参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/
