@@ -29,14 +29,50 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
 ## 安装和配置GVM
   1.安装greenbone-vulnerability-manager和其依赖项  
   yum -y install greenbone-vulnerability-manager  
-  
+  `注`：没有这一步安装会导致扫描任务时出现Service temporarily down问题。  
+
   2.修改redis的配置文件  
   vim /etc/redis.conf  
   将如下信息的注释符#号去掉：  
-  # unixsocket /tmp/redis.sock  
-  # unixsocketperm 700  
+  #unixsocket /tmp/redis.sock  
+  #unixsocketperm 700  
   或者可以使用如下命令进行配置：  
   sed -i '/^#.*unixsocket/s/^# //' /etc/redis.conf  
-   
+  
+  3.重启redis  
+  配置之后，要重新enable和restart redis  
+  #systemctl enable redis && systemctl restart redis  
+  
+  4.安装openvas  
+  #openvas-setup
+  Downloader选择rsync（default），rsync下载需要用到tcp873端口，需要配置防火墙打开这个端口；  
+  这个过程中会下载GB级的数据，请耐心等待；  
+  安装过程中会提示配置用户名和密码，请按提示操作；  
+  如果有失败的情况，请再执行一次openvas-setup  
+  
+  5.配置服务器端口  
+  安装完成后，服务器开放端口默认是443而不是9392，需要手动配置：  
+  echo 'OPTIONS="--listen=0.0.0.0 --port=9392"' > /etc/sysconfig/gsad
+  systemctl start gsad
 
+# 配置pdf格式报告
+ ### 安装texlive
+yum -y install texlive-collection-fontsrecommended texlive-collection-latexrecommended texlive-changepage texlive-titlesec
+ ### 配置启动texhash
+ mkdir -p /usr/share/texlive/texmf-local/tex/latex/comment  
+ cd /usr/share/texlive/texmf-local/tex/latex/comment  
+ wget http://mirrors.ctan.org/macros/latex/contrib/comment/comment.sty  
+ chmod 644 comment.sty  
+ texhash  
+# 更新扫描套件
+  ### 执行一下shell
+  #/usr/sbin/greenbone-nvt-sync  
+  #/usr/sbin/greenbone-scapdata-sync
+  #/usr/sbin/greenbone-certdata-sync
+  `注` 更新过程中可能因为资源的问题，有连接失败现象，尝试多次即可  
+
+  ### 查看更新结果
+   浏览器访问web页面，在工具栏 Extras->Feed Status查看更新状态  
+ 
+  
 参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/
