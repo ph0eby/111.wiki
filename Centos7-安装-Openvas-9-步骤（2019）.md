@@ -29,7 +29,7 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
 ## 安装和配置GVM
   1.安装greenbone-vulnerability-manager和其依赖项  
   yum -y install greenbone-vulnerability-manager  
-  `注`：没有这一步安装会导致扫描任务时出现Service temporarily down问题。  
+  `注`：这一步如果是yum -y install openvas会导致扫描任务时出现Service temporarily down问题。  
 
   2.修改redis的配置文件  
   vim /etc/redis.conf  
