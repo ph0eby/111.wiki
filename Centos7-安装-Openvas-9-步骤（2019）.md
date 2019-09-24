@@ -65,14 +65,15 @@ yum -y install texlive-collection-fontsrecommended texlive-collection-latexrecom
  chmod 644 comment.sty  
  texhash  
 # 更新扫描套件
-  ### 执行一下shell
+  ### 执行以下命令  
   #/usr/sbin/greenbone-nvt-sync  
   #/usr/sbin/greenbone-scapdata-sync
   #/usr/sbin/greenbone-certdata-sync
   `注` 更新过程中可能因为资源的问题，有连接失败现象，尝试多次即可  
 
   ### 查看更新结果
-   浏览器访问web页面，在工具栏 Extras->Feed Status查看更新状态  
+   浏览器访问web页面，在工具栏 Extras->Feed Status查看更新状态   
  
+openvas9之后版本不在支持 openvas-check-setup --v9  
   
 参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/
