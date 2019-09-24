@@ -13,19 +13,19 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   CentOS 7， 2 CPUs， 3GB内存，30GB硬盘
 ## 配置CentOS
 ### 修改安全模式
-  #vim /etc/selinux/config，
+  #vim /etc/selinux/config  
   修改 SELINUX=disabled
 ### 配置防火墙
-  防火墙开放gvm服务使用的端口
-  firewall-cmd --zone=public --add-port=9392/tcp --permanent
-  firewall-cmd --reload
+  防火墙开放gvm服务使用的端口  
+  firewall-cmd --zone=public --add-port=9392/tcp --permanent  
+  firewall-cmd --reload  
 ### 系统更新和重启
   yum -y update && reboot
 ## 安装下载必要软件
-  #wget获取网络资源，net-tools为了使用netstat命令
-  yum -y install wget net-tools
-  #安装源站
-  wget -q -O - https://updates.atomicorp.com/installers/atomic | sh
+  #wget获取网络资源，net-tools为了使用netstat命令  
+  yum -y install wget net-tools  
+  #安装源站  
+  wget -q -O - https://updates.atomicorp.com/installers/atomic | sh  
 ## 安装GVM
 
 
