@@ -44,7 +44,7 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   #systemctl enable redis && systemctl restart redis  
   
   4.安装openvas  
-  #openvas-setup
+  #openvas-setup   
   Downloader选择rsync（default），rsync下载需要用到tcp873端口，需要配置防火墙打开这个端口；  
   这个过程中会下载GB级的数据，请耐心等待；  
   安装过程中会提示配置用户名和密码，请按提示操作；  
