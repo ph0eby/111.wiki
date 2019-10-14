@@ -35,7 +35,7 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   vim /etc/redis.conf  
   将如下信息的注释符#号去掉：  
   #unixsocket /tmp/redis.sock  
-  #unixsocketperm 700  
+  #unixsocket perm 700  
   或者可以使用如下命令进行配置：  
   sed -i '/^#.*unixsocket/s/^# //' /etc/redis.conf  
   
