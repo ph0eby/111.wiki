@@ -1,12 +1,12 @@
-最近工作中需要使用openvas进行主机扫描，而服务器却是CentOS，Openvas对Ubuntu比较友好，对CentOS却不那么亲切。借鉴了网上各家的经验帖，经过多次尝试，仍然存在很多问题，也很多疑惑，比如：
-1）怎么没有openvas-check-setup --v9？
-2）安装成功后怎么没有9392端口？
-3）是否已经安装了OpenVAS-scanner和OpenVAS-manager服务，怎么找不到？
-4）安装了启动任务时，出现Service temporarily down的问题，如何解决？
-5）扫描插件如何更新？
-....
+最近工作中需要使用openvas进行主机扫描，而服务器却是CentOS，Openvas对Ubuntu比较友好，对CentOS却不那么亲切。借鉴了网上各家的经验帖，经过多次尝试，仍然存在很多问题，也很多疑惑，比如：  
+1）怎么没有openvas-check-setup --v9？  
+2）安装成功后怎么没有9392端口？  
+3）是否已经安装了OpenVAS-scanner和OpenVAS-manager服务，怎么找不到？  
+4）安装了启动任务时，出现Service temporarily down的问题，如何解决？  
+5）扫描插件如何更新？  
+....  
 
-openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新的安装包名称 ‘greenbone-vulnerability-manager’ 和‘gvm-libs’ 会代替之前的‘openvas’和‘libraries’，
+openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新的安装包名称 ‘greenbone-vulnerability-manager’ 和‘gvm-libs’ 会代替之前的‘openvas’和‘libraries’   
 
 # 安装 OpenVAS 9的步骤
 ## 环境准备
@@ -70,13 +70,13 @@ yum -y install texlive-collection-fontsrecommended texlive-collection-latexrecom
 # 更新扫描套件
   ### 执行以下命令  
   #/usr/sbin/greenbone-nvt-sync  
-  #/usr/sbin/greenbone-scapdata-sync
-  #/usr/sbin/greenbone-certdata-sync
-  `注` 更新过程中可能因为资源的问题，有连接失败现象，尝试多次即可  
+  #/usr/sbin/greenbone-scapdata-sync   
+  #/usr/sbin/greenbone-certdata-sync   
+  `注` 更新过程中可能因为资源的问题，有连接失败现象，尝试多次即可    
 
   ### 查看更新结果
    浏览器访问web页面，在工具栏 Extras->Feed Status查看更新状态   
  
-openvas9之后版本不在支持 openvas-check-setup --v9  
+openvas9之后版本不在支持 openvas-check-setup --v9   
   
-参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/
+参考：https://www.linuxincluded.com/installing-openvas-on-centos-7/  
