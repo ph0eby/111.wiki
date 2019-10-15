@@ -52,7 +52,8 @@ openvas 9和10之后版本成为GVM（Greenbone Vulnerability Manager），新�
   
   5.配置服务器端口  
   安装完成后，服务器开放端口默认是443而不是9392，需要手动配置：  
-  echo 'OPTIONS="--listen=0.0.0.0 --port=9392"' > /etc/sysconfig/gsad
+  echo 'OPTIONS="--listen=0.0.0.0 --port=9392"' > /etc/sysconfig/gsad   
+
   systemctl start gsad  
   
   默认情况下扫描过程中 target的IP数量不超过10， task的同时扫描数量不超过3  
